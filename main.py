@@ -100,4 +100,15 @@ def partial_update_book(book_id: int, book: BookPatch):
                 "message": "Book updated successfully",
                 "book": existing_book
             }
+    raise HTTPException(status_code=404, detail="Book not found")  
+
+@app.delete('/books/{book_id}')
+def delete_book(book_id: int):
+    for existing_book in books:
+        if existing_book["id"] == book_id:
+            books.remove(existing_book)
+            return {
+                "message": "Book deleted successfully",
+                "book": existing_book
+            }
     raise HTTPException(status_code=404, detail="Book not found")

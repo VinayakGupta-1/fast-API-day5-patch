@@ -83,6 +83,7 @@ def update_book(book_id: int, book: BookUpdate):
             }
     raise HTTPException(status_code=404, detail="Book not found")
 
+# Partial update endpoint for books
 @app.patch('/books/{book_id}')
 def partial_update_book(book_id: int, book: BookPatch):
     for existing_book in books:
